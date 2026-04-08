@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Ten Universities — A Student's Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #003087; --accent-mid: #1a4fad; --accent-light: #e6ecf8;
+    --gold: #c9a84c; --ink: #1a1a2e; --mist: #f5f4f0;
+    --border: rgba(26,26,46,0.1); --radius: 12px; --radius-sm: 7px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--mist);color:var(--ink);min-height:100vh;font-size:15px;line-height:1.6}
+  .hero{background:#0a0e1a;color:#fff;padding:64px 24px 52px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,48,135,0.35) 0%,transparent 70%);pointer-events:none}
+  .hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,58px);font-weight:700;line-height:1.1;margin-bottom:16px}
+  .hero p{font-size:16px;color:rgba(255,255,255,0.6);max-width:520px;margin:0 auto 28px;font-weight:300}
+  .hero-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .hero-pill{font-size:12px;padding:5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.65)}
+  .hero-pill.east{border-color:rgba(26,79,173,0.5);color:#90b0f0}
+  .hero-pill.west{border-color:rgba(201,168,76,0.4);color:var(--gold)}
+  .toolbar{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;padding:0 20px}
+  .toolbar-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none}
+  .toolbar-inner::-webkit-scrollbar{display:none}
+  .div-tab{padding:16px 18px;font-size:13px;font-weight:500;color:rgba(26,26,46,0.45);cursor:pointer;border:none;background:none;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .2s;flex-shrink:0}
+  .div-tab:hover{color:var(--ink)}
+  .div-tab.active{color:var(--accent);border-color:var(--accent)}
+  .toolbar-divider{width:1px;height:20px;background:var(--border);margin:0 8px;flex-shrink:0}
+  .view-btn{padding:7px 13px;border:1px solid var(--border);border-radius:var(--radius-sm);background:none;font-size:12px;font-weight:500;color:rgba(26,26,46,0.5);cursor:pointer;flex-shrink:0;transition:all .15s}
+  .view-btn.active,.view-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .search-bar{max-width:1100px;margin:24px auto 16px;padding:0 20px}
+  .search-bar input{width:100%;padding:10px 16px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:14px;background:#fff;color:var(--ink);outline:none;transition:border-color .15s}
+  .search-bar input:focus{border-color:var(--gold)}
+  .search-bar input::placeholder{color:rgba(26,26,46,0.35)}
+  .filter-chips{display:flex;gap:6px;flex-wrap:wrap;max-width:1100px;margin:0 auto 20px;padding:0 20px}
+  .chip{font-size:12px;padding:4px 12px;border-radius:99px;border:1px solid var(--border);background:#fff;color:rgba(26,26,46,0.5);cursor:pointer;transition:all .15s}
+  .chip:hover{border-color:var(--ink);color:var(--ink)}
+  .chip.active{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:500}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;max-width:1100px;margin:0 auto;padding:0 20px 40px}
+  .campus-card{background:#fff;border-radius:var(--radius);border:1px solid var(--border);padding:20px;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;position:relative;overflow:hidden}
+  .campus-card:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(26,26,46,0.09);border-color:rgba(26,26,46,0.18)}
+  .card-badge{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;display:inline-block;margin-bottom:10px}
+  .card-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:2px;line-height:1.2}
+  .card-city{font-size:12px;color:rgba(26,26,46,0.45);margin-bottom:14px}
+  .card-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .card-stat{background:var(--mist);border-radius:7px;padding:8px 10px}
+  .card-stat .s-label{font-size:10px;color:rgba(26,26,46,0.4);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+  .card-stat .s-val{font-size:15px;font-weight:500;color:var(--ink)}
+  .card-tags{display:flex;flex-wrap:wrap;gap:4px}
+  .card-tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--border);color:rgba(26,26,46,0.5)}
+  #map-view{display:none;max-width:1100px;margin:0 auto;padding:0 20px 40px}
+  .map-container{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;position:relative}
+  .map-container svg{width:100%;display:block}
+  .map-tip{position:absolute;background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;font-size:12px;pointer-events:none;display:none;z-index:10;max-width:200px;box-shadow:0 4px 16px rgba(26,26,46,0.1);line-height:1.5;color:var(--ink)}
+  .map-tip strong{font-size:13px;display:block;margin-bottom:2px}
+  .map-legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--border);font-size:12px;color:rgba(26,26,46,0.5);align-items:center}
+  .leg-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+  #compare-view{display:none;max-width:1100px;margin:0 auto;padding:0 20px 40px}
+  .compare-heading{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:4px}
+  .compare-sub{font-size:13px;color:rgba(26,26,46,0.45);margin-bottom:20px}
+  .picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:24px}
+  .slot{border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;min-height:90px;background:#fff;position:relative}
+  .slot-num{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(26,26,46,0.35);margin-bottom:8px;font-weight:500}
+  .slot select{width:100%;font-family:'DM Sans',sans-serif;font-size:13px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 8px;background:var(--mist);color:var(--ink);outline:none}
+  .slot-name{font-size:14px;font-weight:500;margin-top:6px;color:var(--ink)}
+  .slot-city{font-size:11px;color:rgba(26,26,46,0.4)}
+  .slot-clear{position:absolute;top:10px;right:10px;background:none;border:none;font-size:18px;cursor:pointer;color:rgba(26,26,46,0.3);line-height:1}
+  .slot-clear:hover{color:var(--ink)}
+  .add-slot{border:1.5px dashed var(--border);border-radius:var(--radius);padding:14px;min-height:90px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:none;width:100%;font-size:13px;color:rgba(26,26,46,0.35);font-family:'DM Sans',sans-serif;transition:all .15s}
+  .add-slot:hover{border-color:var(--ink);color:var(--ink);background:#fff}
+  .ctw{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);background:#fff}
+  .ct{width:100%;border-collapse:collapse;font-size:13px}
+  .ct th{font-weight:500;font-size:12px;color:rgba(26,26,46,0.5);text-align:left;padding:14px 16px;border-bottom:1px solid var(--border);white-space:nowrap;background:var(--mist)}
+  .ct th.cc{font-size:14px;color:var(--ink);font-weight:600}
+  .ct td{padding:12px 16px;border-bottom:1px solid rgba(26,26,46,0.06);color:var(--ink);vertical-align:middle}
+  .ct tr:last-child td{border-bottom:none}
+  .ct .rl{font-size:12px;color:rgba(26,26,46,0.45);font-weight:500;background:var(--mist);white-space:nowrap;border-right:1px solid var(--border)}
+  .best{color:#0d6644;font-weight:600}.worst{color:#8b1a1a}
+  .mb-wrap{display:flex;align-items:center;gap:8px}
+  .mb-track{flex:1;min-width:50px;height:5px;background:rgba(26,26,46,0.08);border-radius:99px;position:relative}
+  .mb-fill{height:5px;border-radius:99px;position:absolute;left:0}
+  .mb-val{font-size:12px;white-space:nowrap}
+  .sat-wrap{display:flex;align-items:center;gap:7px}
+  .sat-tr{width:70px;height:4px;background:rgba(26,26,46,0.08);border-radius:99px;position:relative;display:inline-block}
+  .sat-fi{height:4px;border-radius:99px;position:absolute}
+  .ktags{display:flex;flex-wrap:wrap;gap:4px}
+  .ktag{font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--border);color:rgba(26,26,46,0.5)}
+  .ce{text-align:center;padding:48px;color:rgba(26,26,46,0.35);font-size:14px}
+  .cl{font-size:11px;color:rgba(26,26,46,0.35);text-align:center;margin-top:12px}
+  .cl .g{color:#0d6644}.cl .r{color:#8b1a1a}
+  .modal-bg{position:fixed;inset:0;z-index:200;background:rgba(26,26,46,0.45);display:none;align-items:center;justify-content:center;padding:20px}
+  .modal-bg.open{display:flex}
+  .modal{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;padding:28px}
+  .modal-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+  .modal-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;line-height:1.1;margin-bottom:3px}
+  .modal-city{font-size:13px;color:rgba(26,26,46,0.45)}
+  .close-modal{background:none;border:none;font-size:24px;cursor:pointer;color:rgba(26,26,46,0.35);line-height:1;padding:0 0 0 12px}
+  .close-modal:hover{color:var(--ink)}
+  .modal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+  .modal-stat{background:var(--mist);border-radius:var(--radius-sm);padding:12px}
+  .modal-stat .label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:rgba(26,26,46,0.4);margin-bottom:4px}
+  .modal-stat .value{font-size:17px;font-weight:500;color:var(--ink)}
+  .mst{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:rgba(26,26,46,0.35);margin:16px 0 8px}
+  .modal-desc{font-size:14px;color:rgba(26,26,46,0.65);line-height:1.65}
+  .modal-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .modal-tag{font-size:12px;padding:4px 11px;border-radius:99px;border:1px solid var(--border);color:rgba(26,26,46,0.55)}
+  .sat-bar-track{height:7px;background:rgba(26,26,46,0.07);border-radius:99px;position:relative;margin-top:6px}
+  .sat-bar-fill{height:7px;border-radius:99px;position:absolute}
+  .no-results{text-align:center;padding:60px 20px;color:rgba(26,26,46,0.35);font-size:15px;max-width:1100px;margin:0 auto}
+  footer{background:#0a0e1a;color:rgba(255,255,255,0.4);text-align:center;padding:28px 20px;font-size:12px;margin-top:20px}
+  footer strong{color:rgba(255,255,255,0.7)}
+  @media(max-width:600px){.hero{padding:48px 16px 40px}.card-grid{grid-template-columns:1fr}.modal-stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-eyebrow">Big Ten Conference</div>
+  <h1>Big Ten Universities</h1>
+  <p>Eighteen research powerhouses spanning coast to coast — the most academically accomplished athletic conference in America.</p>
+  <div class="hero-pills">
+    <span class="hero-pill east">East Division</span>
+    <span class="hero-pill west">West Division</span>
+    <span class="hero-pill" style="border-color:rgba(255,255,255,0.15)">18 member schools</span>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <button class="div-tab active" onclick="setDiv('all',this)">All</button>
+    <button class="div-tab" onclick="setDiv('East',this)">Big Ten East</button>
+    <button class="div-tab" onclick="setDiv('West',this)">Big Ten West</button>
+    <div class="toolbar-divider"></div>
+    <button class="view-btn active" id="vcard" onclick="setView('card')">Cards</button>
+    <button class="view-btn" id="vmap" onclick="setView('map')">Map</button>
+    <button class="view-btn" id="vcompare" onclick="setView('compare')">Compare</button>
+  </div>
+</div>
+<div class="search-bar"><input type="text" id="search" placeholder="Search by name, state, or program..." oninput="render()"></div>
+<div class="filter-chips" id="filter-chips"></div>
+<div id="card-view"><div class="card-grid" id="card-grid"></div><div class="no-results" id="no-results" style="display:none">No schools match.</div></div>
+<div id="map-view"><div class="map-container"><svg id="map-svg" viewBox="0 0 960 600"></svg><div class="map-tip" id="map-tip"></div><div class="map-legend"><span><span class="leg-dot" style="background:#1a4fad"></span>Big Ten East</span><span><span class="leg-dot" style="background:#c9a84c"></span>Big Ten West</span><span style="margin-left:auto;font-size:11px">Circle size = enrollment · Hover to preview · Click to open</span></div></div></div>
+<div id="compare-view"><div style="max-width:1100px;margin:0 auto;padding:0 20px"><div class="compare-heading">Compare Big Ten schools</div><div class="compare-sub">Select up to 4 schools to compare</div><div class="picker-grid" id="picker-grid"></div><div id="compare-table-area"></div></div></div>
+<div class="modal-bg" id="modal-bg" onclick="closeModal(event)"><div class="modal" id="modal-inner"></div></div>
+<footer><strong>Big Ten Universities — A Student's Guide</strong><br>Data reflects approximate figures from recent admissions cycles. Always verify with official sources.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+const campuses = [
+  {id:"umich",div:"East",name:"University of Michigan",short:"Michigan",city:"Ann Arbor",state:"MI",founded:1817,enrollment:48090,acceptance:18,gpa:3.92,satLo:1380,satHi:1540,setting:"College Town",known:["Business (Ross)","Engineering","Law","Medicine","Public Policy"],tuition:"$17,590 in-state",mascot:"Wolverine",colors:"Maize & Blue",desc:"The gold standard of public research universities. Michigan's Ross School of Business, Law School, and College of Engineering are elite by any measure, and Ann Arbor consistently ranks as one of the best college towns in America.",lat:42.278,lng:-83.738},
+  {id:"osu",div:"East",name:"Ohio State University",short:"Ohio State",city:"Columbus",state:"OH",founded:1870,enrollment:60540,acceptance:53,gpa:3.83,satLo:1310,satHi:1490,setting:"Urban",known:["Engineering","Business","Medicine","Education","Agriculture"],tuition:"$11,936 in-state",mascot:"Brutus the Buckeye",colors:"Scarlet & Gray",desc:"One of the largest universities in America with one of its most comprehensive academic offerings. Ohio State's research enterprise is among the top 10 in the US, and the Columbus campus is a city unto itself.",lat:40.006,lng:-83.031},
+  {id:"penn_state",div:"East",name:"Penn State University",short:"Penn State",city:"State College",state:"PA",founded:1855,enrollment:88924,acceptance:55,gpa:3.60,satLo:1200,satHi:1440,setting:"College Town",known:["Engineering","Business (Smeal)","Education","Agriculture","Communications"],tuition:"$18,898 in-state",mascot:"Nittany Lion",colors:"Blue & White",desc:"One of the most attended universities in the US, Penn State's main campus in Happy Valley is a quintessential college town experience. Its Smeal College of Business and College of Engineering are highly respected.",lat:40.798,lng:-77.860},
+  {id:"rutgers",div:"East",name:"Rutgers University",short:"Rutgers",city:"New Brunswick",state:"NJ",founded:1766,enrollment:50146,acceptance:66,gpa:3.73,satLo:1210,satHi:1450,setting:"Urban",known:["Pharmacy","Business","Engineering","Marine Science","Law"],tuition:"$15,507 in-state",mascot:"Scarlet Knight",colors:"Scarlet",desc:"New Jersey's flagship and one of the oldest universities in America, Rutgers benefits from proximity to New York City and Philadelphia. Its pharmacy school is among the nation's best.",lat:40.500,lng:-74.448},
+  {id:"umd",div:"East",name:"University of Maryland",short:"Maryland",city:"College Park",state:"MD",founded:1856,enrollment:40943,acceptance:44,gpa:4.14,satLo:1340,satHi:1530,setting:"Suburban",known:["Engineering","CS","Business","Public Policy","Journalism"],tuition:"$11,505 in-state",mascot:"Testudo the Terrapin",colors:"Red, White, Black & Gold",desc:"Situated minutes from Washington D.C., Maryland is a top-20 public university with extraordinary access to federal agencies, think tanks, and policy institutions. Its engineering and CS programs are elite.",lat:38.986,lng:-76.942},
+  {id:"indiana",div:"East",name:"Indiana University",short:"Indiana",city:"Bloomington",state:"IN",founded:1820,enrollment:47005,acceptance:80,gpa:3.70,satLo:1170,satHi:1380,setting:"College Town",known:["Business (Kelley)","Music","Law","Public Health","Journalism"],tuition:"$11,335 in-state",mascot:"Hoosier",colors:"Crimson & Cream",desc:"Indiana's flagship in beautiful Bloomington is renowned for its Kelley School of Business — consistently ranked among the top undergraduate business programs in the US — and its world-class Jacobs School of Music.",lat:39.168,lng:-86.524},
+  {id:"msu",div:"East",name:"Michigan State University",short:"Michigan State",city:"East Lansing",state:"MI",founded:1855,enrollment:50020,acceptance:76,gpa:3.66,satLo:1130,satHi:1360,setting:"College Town",known:["Agriculture","Veterinary Medicine","Education","Engineering","Business"],tuition:"$15,048 in-state",mascot:"Sparty the Spartan",colors:"Green & White",desc:"America's pioneer land-grant university, MSU leads the world in agricultural research and veterinary science. Its College of Education is consistently ranked #1 in the US.",lat:42.701,lng:-84.482},
+  {id:"northwestern_b10",div:"East",name:"Northwestern University",short:"Northwestern",city:"Evanston",state:"IL",founded:1851,enrollment:21401,acceptance:7,gpa:4.05,satLo:1500,satHi:1570,setting:"Suburban",known:["Journalism (Medill)","Theatre","Business (Kellogg)","Engineering","Medicine"],tuition:"$63,468",mascot:"Willie the Wildcat",colors:"Purple & White",desc:"The only private school in the Big Ten, Northwestern is one of the most selective universities in the country. Its Medill School of Journalism and Kellogg School of Management are world-famous, and its lakeside Evanston campus is stunning.",lat:42.056,lng:-87.675},
+  {id:"uiuc",div:"West",name:"Univ. of Illinois Urbana-Champaign",short:"Illinois",city:"Champaign",state:"IL",founded:1867,enrollment:56916,acceptance:45,gpa:3.90,satLo:1330,satHi:1530,setting:"College Town",known:["CS","Engineering","Business","Agriculture","Architecture"],tuition:"$16,862 in-state",mascot:"Illini Chief",colors:"Orange & Blue",desc:"Illinois is one of the world's top engineering and CS universities — it has produced more Fortune 500 CEOs than any other public university. Its Grainger College of Engineering and Gies College of Business are consistently elite.",lat:40.102,lng:-88.227},
+  {id:"minnesota",div:"West",name:"University of Minnesota",short:"Minnesota",city:"Minneapolis",state:"MN",founded:1851,enrollment:54955,acceptance:70,gpa:3.72,satLo:1250,satHi:1470,setting:"Urban",known:["Medicine","Engineering","Agriculture","Business","Law"],tuition:"$15,269 in-state",mascot:"Goldy Gopher",colors:"Maroon & Gold",desc:"A top-20 public research university in the Twin Cities, Minnesota's medical school and research enterprise are world-class. The campus sits along the Mississippi River with direct access to one of America's great metropolitan areas.",lat:44.974,lng:-93.228},
+  {id:"iowa",div:"West",name:"University of Iowa",short:"Iowa",city:"Iowa City",state:"IA",founded:1847,enrollment:31656,acceptance:83,gpa:3.67,satLo:1140,satHi:1370,setting:"College Town",known:["Creative Writing (Iowa Writers Workshop)","Medicine","Law","Business","Education"],tuition:"$10,148 in-state",mascot:"Herky the Hawk",colors:"Black & Gold",desc:"Iowa City is perennially named one of America's greatest college towns, and the University of Iowa's Iowa Writers' Workshop is arguably the most prestigious creative writing program in the world. Its medical center is a top-20 research hospital.",lat:41.662,lng:-91.555},
+  {id:"wisconsin",div:"West",name:"University of Wisconsin-Madison",short:"Wisconsin",city:"Madison",state:"WI",founded:1848,enrollment:47932,acceptance:57,gpa:3.88,satLo:1330,satHi:1510,setting:"College Town",known:["Engineering","Agriculture","Business","Medicine","Journalism"],tuition:"$10,728 in-state",mascot:"Bucky Badger",colors:"Cardinal & White",desc:"One of America's greatest public research universities, Wisconsin-Madison sits on the shores of Lake Mendota in one of the country's most livable cities. The 'Wisconsin Idea' — that education should improve lives beyond campus — drives a culture of public service.",lat:43.076,lng:-89.412},
+  {id:"nebraska",div:"West",name:"University of Nebraska",short:"Nebraska",city:"Lincoln",state:"NE",founded:1869,enrollment:24401,acceptance:80,gpa:3.55,satLo:1100,satHi:1330,setting:"College Town",known:["Agriculture","Engineering","Business","Education","Architecture"],tuition:"$9,702 in-state",mascot:"Herbie Husker",colors:"Scarlet & Cream",desc:"Nebraska's flagship land-grant university in Lincoln, known for its passionate football culture and strong programs in agriculture, engineering, and education. One of the most affordable Big Ten universities.",lat:40.820,lng:-96.703},
+  {id:"purdue",div:"West",name:"Purdue University",short:"Purdue",city:"West Lafayette",state:"IN",founded:1869,enrollment:50539,acceptance:67,gpa:3.72,satLo:1230,satHi:1470,setting:"College Town",known:["Engineering","CS","Agriculture","Aviation","Pharmacy"],tuition:"$9,992 in-state",mascot:"Purdue Pete",colors:"Old Gold & Black",desc:"Purdue's College of Engineering is one of the most respected in the world — it has launched more astronauts than any other university. Its aviation and agriculture programs are equally elite, and it offers outstanding value for a Big Ten education.",lat:40.425,lng:-86.913},
+  {id:"ucla_b10",div:"West",name:"UCLA",short:"UCLA",city:"Los Angeles",state:"CA",founded:1919,enrollment:47310,acceptance:9,gpa:4.18,satLo:1290,satHi:1530,setting:"Urban",known:["Film","Medicine","Law","Engineering","Business"],tuition:"$13,804 in-state",mascot:"Joe & Josephine Bruin",colors:"Blue & Gold",desc:"The most applied-to university in the US joined the Big Ten in 2024. UCLA combines elite academics, big-time athletics, and the unparalleled cultural access of Los Angeles.",lat:34.069,lng:-118.445},
+  {id:"usc_b10",div:"West",name:"USC",short:"USC",city:"Los Angeles",state:"CA",founded:1880,enrollment:48500,acceptance:12,gpa:3.92,satLo:1440,satHi:1560,setting:"Urban",known:["Film (Cinematic Arts)","Business","Engineering","Law","Music"],tuition:"$68,237",mascot:"Tommy Trojan",colors:"Cardinal & Gold",desc:"USC joined the Big Ten in 2024, bringing Hollywood's university to the conference. Its School of Cinematic Arts is the most celebrated film school in America, and its Marshall School of Business is one of the country's elite undergraduate business programs.",lat:34.022,lng:-118.285},
+  {id:"washington",div:"West",name:"University of Washington",short:"Washington",city:"Seattle",state:"WA",founded:1861,enrollment:47958,acceptance:48,gpa:3.86,satLo:1280,satHi:1490,setting:"Urban",known:["Medicine","CS","Engineering","Oceanography","Public Health"],tuition:"$12,076 in-state",mascot:"Harry the Husky",colors:"Purple & Gold",desc:"Washington joined the Big Ten in 2024. Its medical school is consistently ranked #1 in primary care in the US, its CS program is among the world's best, and its Seattle setting provides extraordinary access to Amazon, Microsoft, Boeing, and the tech industry.",lat:47.656,lng:-122.308},
+  {id:"oregon",div:"West",name:"University of Oregon",short:"Oregon",city:"Eugene",state:"OR",founded:1876,enrollment:23150,acceptance:83,gpa:3.53,satLo:1130,satHi:1360,setting:"College Town",known:["Business","Journalism","Architecture","Environmental Studies","Psychology"],tuition:"$13,698 in-state",mascot:"The Oregon Duck",colors:"Green & Yellow",desc:"Oregon joined the Big Ten in 2024. Phil Knight's home university has benefited enormously from Nike's founder, with world-class facilities and a growing national profile. Known for sustainability, journalism, and an idyllic Pacific Northwest setting.",lat:44.046,lng:-123.073},
+];
+
+let currentDiv='all', currentFilter='all', currentView='card', compareSelected=['umich','osu'];
+function divColor(div){return div==='East'?'#1a4fad':'#c9a84c';}
+function setDiv(d,el){currentDiv=d;currentFilter='all';document.querySelectorAll('.div-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');buildChips();render();if(currentView==='map')drawMap();}
+function setView(v){currentView=v;['card','map','compare'].forEach(x=>{document.getElementById(x+'-view').style.display='none';document.getElementById('v'+x).classList.remove('active');});document.getElementById(v+'-view').style.display='block';document.getElementById('v'+v).classList.add('active');if(v==='map')drawMap();if(v==='compare')renderCompare();}
+function getFiltered(){const q=document.getElementById('search').value.toLowerCase();return campuses.filter(c=>{const md=currentDiv==='all'||c.div===currentDiv;const mf=currentFilter==='all'||c.state===currentFilter;const mq=!q||c.name.toLowerCase().includes(q)||c.city.toLowerCase().includes(q)||c.state.toLowerCase().includes(q)||c.known.some(k=>k.toLowerCase().includes(q));return md&&mf&&mq;});}
+function buildChips(){const states=[...new Set(campuses.filter(c=>currentDiv==='all'||c.div===currentDiv).map(c=>c.state))].sort();document.getElementById('filter-chips').innerHTML=`<button class="chip ${currentFilter==='all'?'active':''}" onclick="setFilter('all')">All states</button>`+states.map(s=>`<button class="chip ${currentFilter===s?'active':''}" onclick="setFilter('${s}')">${s}</button>`).join('');}
+function setFilter(f){currentFilter=f;buildChips();render();if(currentView==='map')drawMap();}
+function render(){const data=getFiltered();const grid=document.getElementById('card-grid');const none=document.getElementById('no-results');if(!data.length){grid.innerHTML='';none.style.display='block';return;}none.style.display='none';grid.innerHTML=data.map(c=>`<div class="campus-card" style="border-top:3px solid ${divColor(c.div)}" onclick="openModal('${c.id}')"><span class="card-badge" style="background:${c.div==='East'?'#e6ecf8':'#faf5e4'};color:${divColor(c.div)}">Big Ten ${c.div} · ${c.state}</span><div class="card-name">${c.name}</div><div class="card-city">${c.city}, ${c.state} · Est. ${c.founded}</div><div class="card-stats"><div class="card-stat"><div class="s-label">Enrollment</div><div class="s-val">${c.enrollment.toLocaleString()}</div></div><div class="card-stat"><div class="s-label">Acceptance</div><div class="s-val">${c.acceptance}%</div></div><div class="card-stat"><div class="s-label">Avg GPA</div><div class="s-val">${c.gpa.toFixed(2)}</div></div><div class="card-stat"><div class="s-label">SAT range</div><div class="s-val" style="font-size:13px">${c.satLo}–${c.satHi}</div></div></div><div class="card-tags">${c.known.slice(0,3).map(k=>`<span class="card-tag">${k}</span>`).join('')}</div></div>`).join('');}
+function openModal(id){const c=campuses.find(x=>x.id===id);const color=divColor(c.div);const lp=((c.satLo-400)/1200*100).toFixed(1),wp=((c.satHi-c.satLo)/1200*100).toFixed(1);document.getElementById('modal-inner').innerHTML=`<div class="modal-header"><div><span style="font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;display:inline-block;margin-bottom:8px;background:${c.div==='East'?'#e6ecf8':'#faf5e4'};color:${color}">Big Ten ${c.div} · ${c.state}</span><div class="modal-title">${c.name}</div><div class="modal-city">${c.city}, ${c.state} · Founded ${c.founded} · ${c.setting}</div></div><button class="close-modal" onclick="closeModal()">×</button></div><div class="modal-stats"><div class="modal-stat"><div class="label">Enrollment</div><div class="value">${c.enrollment.toLocaleString()}</div></div><div class="modal-stat"><div class="label">Acceptance</div><div class="value">${c.acceptance}%</div></div><div class="modal-stat"><div class="label">Avg GPA</div><div class="value">${c.gpa.toFixed(2)}</div></div><div class="modal-stat"><div class="label">Tuition</div><div class="value" style="font-size:12px">${c.tuition}</div></div><div class="modal-stat"><div class="label">Colors</div><div class="value" style="font-size:12px">${c.colors}</div></div><div class="modal-stat"><div class="label">Mascot</div><div class="value" style="font-size:12px;line-height:1.3">${c.mascot}</div></div></div><div class="mst">SAT scores (middle 50%)</div><div style="margin-bottom:16px"><div style="font-size:12px;color:rgba(26,26,46,0.5);margin-bottom:5px">${c.satLo}–${c.satHi} <span style="font-size:11px;color:rgba(26,26,46,0.35)">(400–1600 scale)</span></div><div class="sat-bar-track"><div class="sat-bar-fill" style="left:${lp}%;width:${wp}%;background:${color}"></div></div></div><div class="mst">About</div><div class="modal-desc" style="margin-bottom:16px">${c.desc}</div><div class="mst">Known for</div><div class="modal-tags">${c.known.map(k=>`<span class="modal-tag">${k}</span>`).join('')}</div>`;document.getElementById('modal-bg').classList.add('open');}
+function closeModal(e){if(!e||e.target===document.getElementById('modal-bg'))document.getElementById('modal-bg').classList.remove('open');}
+function drawMap(){const svg=d3.select('#map-svg');svg.selectAll('*').remove();const data=getFiltered();const proj=d3.geoAlbersUsa().scale(1100).translate([480,300]);const tip=document.getElementById('map-tip');svg.append('rect').attr('width',960).attr('height',600).attr('fill','#f5f4f0');d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json').then(us=>{const path=d3.geoPath(proj);svg.selectAll('path.st').data(topojson.feature(us,us.objects.states).features).join('path').attr('class','st').attr('d',path).attr('fill','#fff').attr('stroke','rgba(26,26,46,0.12)').attr('stroke-width',0.6);}).catch(()=>{}).finally(()=>{svg.selectAll('circle').data(data).join('circle').attr('cx',d=>{const p=proj([d.lng,d.lat]);return p?p[0]:0;}).attr('cy',d=>{const p=proj([d.lng,d.lat]);return p?p[1]:0;}).attr('r',d=>6+Math.sqrt(d.enrollment/6000)*1.8).attr('fill',d=>divColor(d.div)).attr('fill-opacity',0.85).attr('stroke','#fff').attr('stroke-width',1.8).style('cursor','pointer').on('mouseover',function(event,d){tip.style.display='block';tip.innerHTML=`<strong>${d.name}</strong><span style="color:rgba(26,26,46,0.5)">${d.city}, ${d.state}</span><br>GPA ${d.gpa.toFixed(2)} · ${d.acceptance}% acceptance<br>SAT ${d.satLo}–${d.satHi}`;const rect=document.getElementById('map-svg').getBoundingClientRect();const p=proj([d.lng,d.lat]);tip.style.left=Math.min(p[0]/960*rect.width+14,rect.width-210)+'px';tip.style.top=Math.max(p[1]/600*rect.height-70,6)+'px';}).on('mouseout',()=>tip.style.display='none').on('click',(e,d)=>{tip.style.display='none';openModal(d.id);});svg.selectAll('text.lbl').data(data).join('text').attr('x',d=>{const p=proj([d.lng,d.lat]);return p?p[0]:0;}).attr('y',d=>{const p=proj([d.lng,d.lat]);return p?p[1]-(8+Math.sqrt(d.enrollment/6000)*1.8):0;}).attr('text-anchor','middle').attr('font-size','8').attr('fill','rgba(26,26,46,0.45)').attr('pointer-events','none').attr('font-family','DM Sans, sans-serif').text(d=>d.short);});}
+function renderCompare(){const grid=document.getElementById('picker-grid');grid.innerHTML='';compareSelected.forEach((id,i)=>{const c=campuses.find(x=>x.id===id);const opts=campuses.map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${x.name}</option>`).join('');const div=document.createElement('div');div.className='slot';div.innerHTML=`<div class="slot-num">School ${i+1}</div><select onchange="swapSlot(${i},this.value)">${opts}</select><div class="slot-name">${c.name}</div><div class="slot-city">${c.city}, ${c.state} · Big Ten ${c.div}</div><button class="slot-clear" onclick="removeSlot(${i})">×</button>`;grid.appendChild(div);});if(compareSelected.length<4){const btn=document.createElement('button');btn.className='add-slot';btn.textContent='+ Add school';btn.onclick=addSlot;grid.appendChild(btn);}renderCompareTable();}
+function addSlot(){const used=new Set(compareSelected);const next=campuses.find(c=>!used.has(c.id));if(next){compareSelected.push(next.id);renderCompare();}}
+function removeSlot(i){compareSelected.splice(i,1);renderCompare();}
+function swapSlot(i,id){compareSelected[i]=id;renderCompare();}
+function hlClasses(vals,hiGood){const nums=vals.map(v=>parseFloat(v));const valid=nums.filter(v=>!isNaN(v));if(valid.length<2)return vals.map(()=>'');const best=hiGood?Math.max(...valid):Math.min(...valid);const worst=hiGood?Math.min(...valid):Math.max(...valid);return nums.map(v=>{if(isNaN(v))return '';if(v===best)return 'best';if(valid.length>=3&&v===worst)return 'worst';return '';});}
+function miniBar(val,min,max,color,label){const pct=Math.round((val-min)/(max-min)*100);return `<div class="mb-wrap"><div class="mb-track"><div class="mb-fill" style="width:${pct}%;background:${color}"></div></div><span class="mb-val">${label}</span></div>`;}
+function satCell(lo,hi,color){const lp=((lo-400)/1200*100).toFixed(1),wp=((hi-lo)/1200*100).toFixed(1);return `<div class="sat-wrap"><div class="sat-tr"><div class="sat-fi" style="left:${lp}%;width:${wp}%;background:${color}"></div></div><span style="font-size:12px">${lo}–${hi}</span></div>`;}
+function renderCompareTable(){const area=document.getElementById('compare-table-area');if(compareSelected.length<2){area.innerHTML='<div class="ce">Select at least 2 schools to compare</div>';return;}const cs=compareSelected.map(id=>campuses.find(x=>x.id===id));const thCells=`<th class="rl"></th>`+cs.map(c=>`<th class="cc" style="min-width:140px">${c.short}<div style="font-size:11px;font-weight:400;color:rgba(26,26,46,0.4)">${c.city}, ${c.state}</div></th>`).join('');const rows=[{label:'Division',fn:c=>`<span style="font-size:12px;font-weight:500;color:${divColor(c.div)}">Big Ten ${c.div}</span>`},{label:'State',fn:c=>c.state},{label:'Setting',fn:c=>c.setting},{label:'Founded',fn:c=>c.founded},{label:'Enrollment',fn:(c,i,hl)=>`<span class="${hl[i]}">${c.enrollment.toLocaleString()}</span>`,vals:cs.map(c=>c.enrollment),hi:true},{label:'Acceptance',fn:c=>miniBar(c.acceptance,7,95,divColor(c.div),c.acceptance+'%')},{label:'Avg GPA',fn:(c,i,hl)=>`<span class="${hl[i]}">${c.gpa.toFixed(2)}</span>`,vals:cs.map(c=>c.gpa),hi:true},{label:'SAT range',fn:c=>satCell(c.satLo,c.satHi,divColor(c.div))},{label:'Tuition',fn:c=>`<span style="font-size:12px">${c.tuition}</span>`},{label:'Colors',fn:c=>`<span style="font-size:12px;color:rgba(26,26,46,0.5)">${c.colors}</span>`},{label:'Mascot',fn:c=>`<span style="font-size:12px;color:rgba(26,26,46,0.5)">${c.mascot}</span>`},{label:'Known for',fn:c=>`<div class="ktags">${c.known.map(k=>`<span class="ktag">${k}</span>`).join('')}</div>`}];const rowHtml=rows.map(r=>{const hls=r.vals?hlClasses(r.vals,r.hi):cs.map(()=>'');return `<tr><td class="rl">${r.label}</td>${cs.map((c,i)=>`<td>${r.fn(c,i,hls)}</td>`).join('')}</tr>`;}).join('');area.innerHTML=`<div class="ctw"><table class="ct"><thead><tr>${thCells}</tr></thead><tbody>${rowHtml}</tbody></table></div><div class="cl" style="margin-top:10px"><span class="g">Green</span> = best · <span class="r">Red</span> = lowest (3+ schools)</div>`;}
+buildChips();render();
+</script>
+</body>
+</html>
